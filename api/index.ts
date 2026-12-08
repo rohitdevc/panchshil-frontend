@@ -77,8 +77,7 @@ const doCall = async (
     headers: {
       ...option.headers,
     },
-    //cache: option.cache ?? "force-cache",
-    cache: "no-store",
+    cache: option.cache ?? "force-cache"
   }
 
   return fetch(url, fetchOptions).then((response: Response) => {

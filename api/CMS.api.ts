@@ -240,7 +240,7 @@ export const getPropertyDetail = (
   return doGet(API_CONSTANTS.PROPERTY_DETAIL, {
     property_category_url_slug,
     property_url_slug,
-  });
+  }, {cache: 'no-store'});
 };
 
 export const getAwards = () => {

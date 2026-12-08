@@ -20,7 +20,7 @@ interface PropertyDetailtPageProps {
     "property-slug": string;
   };
 }
-
+/*
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
@@ -38,7 +38,7 @@ export async function generateStaticParams() {
   )
 
   return categoryProperties.flat();
-}
+} */
 
 function extractImageUrls(input: unknown): string[] {
   if (!input) return [];

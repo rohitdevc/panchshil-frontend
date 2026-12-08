@@ -2,7 +2,7 @@ import { doGet, doPost } from ".";
 import API_CONSTANTS from "./constants";
 
 export const getPropertyCategory = (property_category_url_slug: string) => {
-  return doGet(API_CONSTANTS.PROPERTY_CATEGORY, { property_category_url_slug });
+  return doGet(API_CONSTANTS.PROPERTY_CATEGORY, { property_category_url_slug }, {cache: 'no-store'});
 };
 
 export const getPropertyCities = (property_category_url_slug: string) => {
