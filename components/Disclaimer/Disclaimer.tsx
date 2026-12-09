@@ -33,15 +33,6 @@ export function Disclaimer({
   }[] = [
     {
       id: 1,
-      title: "DISCLAIMER",
-      content: disclaimerData ? (
-        <p className="text-black-chocolate text-sm md:text-base font-normal leading-relaxed">
-          {disclaimerData}
-        </p>
-      ) : null,
-    },
-    {
-      id: 2,
       title: displayRera ? `RERA NUMBER (${displayRera})` : null,
       content:
         qrItems.length > 0 ? (
@@ -68,6 +59,15 @@ export function Disclaimer({
           </div>
         ) : null,
     },
+    {
+      id: 2,
+      title: "DISCLAIMER",
+      content: disclaimerData ? (
+        <p className="text-black-chocolate text-sm md:text-base font-normal leading-relaxed">
+          {disclaimerData}
+        </p>
+      ) : null,
+    }
   ];
 
   useEffect(() => {
