@@ -964,3 +964,14 @@ export type CareersLifeAtPanchshilProps = {
   life_at_panchshil_title: string;
   life_at_panchshil_image: string;
 };
+
+export type VacancyProps = {
+  job_id: string;
+  job_application_url: string;
+  job_department: string;
+  job_description: string;
+  job_education_required: string;
+  job_experience_required: string;
+  job_location: string;
+  job_title: string;
+}

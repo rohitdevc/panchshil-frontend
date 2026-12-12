@@ -9,9 +9,6 @@ type CareerSearchFilterBarProps = {
   selectedFunction: string[];
   selectedExperience: string[];
   locationOptions: string[];
-  skillOptions: string[];
-  functionOptions: string[];
-  experienceOptions: string[];
   onSearchTextChange: (value: string) => void;
   onLocationChange: (value: string[]) => void;
   onSkillChange: (value: string[]) => void;
@@ -169,18 +166,9 @@ function FilterSelect({
 export default function CareerSearchFilterBar({
   searchText,
   selectedLocation,
-  selectedSkill,
-  selectedFunction,
-  selectedExperience,
   locationOptions,
-  skillOptions,
-  functionOptions,
-  experienceOptions,
   onSearchTextChange,
-  onLocationChange,
-  onSkillChange,
-  onFunctionChange,
-  onExperienceChange,
+  onLocationChange
 }: CareerSearchFilterBarProps) {
   const barRef = useRef<HTMLDivElement>(null);
   const [isDocked, setIsDocked] = useState(false);
@@ -221,7 +209,7 @@ export default function CareerSearchFilterBar({
 
   return (
     <section
-      className={`z-40 w-full border-y border-black/10 bg-[#FFFAF7]/95 backdrop-blur transition-all duration-300 ${shouldShowDocked ? "fixed bottom-0 left-0 right-0 shadow-[0_-6px_20px_rgba(0,0,0,0.12)] opacity-100 translate-y-0" : isDocked ? "fixed bottom-0 left-0 right-0 opacity-0 translate-y-full pointer-events-none" : "relative"}`}
+      className={`z-40 w-full border-y border-black/10 bg-[#FFFAF7]/95 backdrop-blur transition-all hidden duration-300 ${shouldShowDocked ? "fixed bottom-0 left-0 right-0 shadow-[0_-6px_20px_rgba(0,0,0,0.12)] opacity-100 translate-y-0" : isDocked ? "fixed bottom-0 left-0 right-0 opacity-0 translate-y-full pointer-events-none" : "relative"}`}
     >
       <div
         ref={barRef}
@@ -250,24 +238,6 @@ export default function CareerSearchFilterBar({
             value={selectedLocation}
             options={locationOptions}
             onChange={onLocationChange}
-          />
-          <FilterSelect
-            label="Your Relevant Skills"
-            value={selectedSkill}
-            options={skillOptions}
-            onChange={onSkillChange}
-          />
-          <FilterSelect
-            label="Select Functions"
-            value={selectedFunction}
-            options={functionOptions}
-            onChange={onFunctionChange}
-          />
-          <FilterSelect
-            label="Select Experience"
-            value={selectedExperience}
-            options={experienceOptions}
-            onChange={onExperienceChange}
           />
         </div>
       </div>

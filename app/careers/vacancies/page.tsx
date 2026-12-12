@@ -1,8 +1,8 @@
 import { CareerSearchPageClient } from "@/components/CareerSearchPage";
-import { careerSearchPageData } from "./career-search-page.data";
+import { CareerSearchJob, CareerSearchPageData, careerSearchPageData } from "./career-search-page.data";
 import type { Metadata } from "next";
-import { getBanner, getMetaData } from "@/api/CMS.api";
-import { BannersProps, MetaDataProps } from "@/interfaces";
+import { getBanner, getCareersVacancies, getMetaData } from "@/api/CMS.api";
+import { BannersProps, MetaDataProps, VacancyProps } from "@/interfaces";
 import { CareerHeroContent } from "../career-page.data";
 
 async function getPageMetaData(): Promise<MetaDataProps | null> {
@@ -84,6 +84,47 @@ pageContent.hero = {
   ...hero,
 };
 
-export default function CareerSearchPage() {
+export default async function CareerSearchPage() {
+  const vacancies = (await getCareersVacancies() as VacancyProps[]);
+
+  const jobs: CareerSearchJob[] = vacancies.map((vacancy) => {
+  const jobUrl = vacancy.job_application_url;
+
+  return {
+    id: vacancy.job_id,
+    title: vacancy.job_title,
+    employmentType: "Full Time",
+    location: vacancy.job_location,
+    department: vacancy.job_department,
+    applyHref: jobUrl,
+    learnMoreHref: jobUrl,
+    sections: [
+      {
+        id: "job-description",
+        label: "Job Description",
+        title: "Job Description",
+        paragraphs: vacancy.job_description || "",
+      },
+      {
+        id: "job-education-required",
+        label: "Job Education Required",
+        title: "Job Education Required",
+        paragraphs: vacancy.job_education_required || "",
+      },
+      {
+        id: "job-experience-required",
+        label: "Job Experience Required",
+        title: "Job Experience Required",
+        paragraphs: vacancy.job_experience_required || "",
+      },
+    ],
+  };
+});
+
+const pageContent: CareerSearchPageData = {
+  ...careerSearchPageData,
+  jobs,
+};
+  
   return <CareerSearchPageClient data={pageContent} />;
 }

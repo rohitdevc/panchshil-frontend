@@ -80,6 +80,7 @@ const API_CONSTANTS = {
   CAREERS_LIFE_AT_PANCHSHIL_INTRO: `/careers/life-at-panchshil/intro`,
   CAREERS_LIFE_AT_PANCHSHIL: `/careers/life-at-panchshil`,
   CAREERS_FOOTER_INTRO: `/careers/footer/intro`,
+  CAREERS_VACANCIES: `/careers/vacancies`,
 };
 
 // Pagination constants

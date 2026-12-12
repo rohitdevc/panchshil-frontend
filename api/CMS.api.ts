@@ -307,7 +307,7 @@ export const getBlogDetail = (blog_url_slug: string) => {
 
 export const getCareersMilestones = () => {
   return doGet(API_CONSTANTS.CAREERS_MILESTONES);
-};
+}
 
 export const getCareersIntro = () => {
   return doGet(API_CONSTANTS.CAREERS_INTRO);
@@ -352,3 +352,7 @@ export const getCareersLifeAtPanchshil = () => {
 export const getCareersFooterIntro = () => {
   return doGet(API_CONSTANTS.CAREERS_FOOTER_INTRO);
 };
+
+export const getCareersVacancies = () => {
+  return doGet(API_CONSTANTS.CAREERS_VACANCIES);
+}

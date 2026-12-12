@@ -9,6 +9,9 @@ type CareerSearchListingsDetailsProps = {
   itemsPerPage: number;
 };
 
+import nl2br from "nl2br";
+import parser from 'html-react-parser';
+
 export default function CareerSearchListingsDetails({
   jobs,
   itemsPerPage,
@@ -143,16 +146,9 @@ export default function CareerSearchListingsDetails({
                       <span>{job.department}</span>
                     </div>
 
-                    <p
-                      className={`mt-4 text-[17px] leading-[1.45] ${
-                        isSelected ? "text-white/95" : "text-[#3b3b3b]"
-                      }`}
-                    >
-                      {job.summary}
-                    </p>
-
                     <div className="mt-5">
-                      <span
+                      <Link
+                      href={job.learnMoreHref} target="_blank"
                         className={`inline-flex items-center justify-center px-7 py-2.5 text-[14px] font-medium transition-colors ${
                           isSelected
                             ? "bg-white text-[#ad9d7d]"
@@ -160,14 +156,14 @@ export default function CareerSearchListingsDetails({
                         }`}
                       >
                         Learn More
-                      </span>
+                      </Link>
                     </div>
                   </button>
                 );
               })}
             </div>
 
-            <div className="flex items-center justify-center gap-3 px-6 py-8 border-t border-[#d8d8d8] bg-white">
+            <div className={`flex items-center justify-center gap-3 px-6 py-8 border-t border-[#d8d8d8] bg-white ${totalPages < 2 ? 'hidden' : ''}`}>
               <button
                 type="button"
                 onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
@@ -245,7 +241,7 @@ export default function CareerSearchListingsDetails({
                         key={section.id}
                         type="button"
                         onClick={() => handleJumpToSection(domId)}
-                        className={`text-[12px] font-semibold tracking-[0.12em] uppercase transition-colors border-b ${
+                        className={`cursor-pointer text-[12px] font-semibold tracking-[0.12em] uppercase transition-colors border-b ${
                           isActive
                             ? "text-[#ad9d7d] border-[#ad9d7d] font-semibold"
                             : "text-[#ad9d7d] border-transparent hover:border-[#ad9d7d] opacity-65 hover:opacity-100 hover:font-semibold"
@@ -273,28 +269,10 @@ export default function CareerSearchListingsDetails({
 
                         {section.paragraphs?.length ? (
                           <div className="mt-5 space-y-4">
-                            {section.paragraphs.map((paragraph) => (
-                              <p
-                                key={paragraph}
-                                className="text-[17px] leading-normal text-[#363636]"
-                              >
-                                {paragraph}
+                              <p className="text-[17px] leading-normal text-[#363636]">
+                                {parser(nl2br(section.paragraphs))}
                               </p>
-                            ))}
                           </div>
-                        ) : null}
-
-                        {section.points?.length ? (
-                          <ul className="mt-5 space-y-4">
-                            {section.points.map((point) => (
-                              <li
-                                key={point}
-                                className="text-[17px] leading-normal text-[#363636]"
-                              >
-                                {point}
-                              </li>
-                            ))}
-                          </ul>
                         ) : null}
                       </section>
                     );

@@ -25,18 +25,6 @@ export default function CareerSearchPageClient({
     () => [...new Set(data.jobs.map((job) => job.location))],
     [data.jobs]
   );
-  const skillOptions = useMemo(
-    () => [...new Set(data.jobs.flatMap((job) => job.skills))],
-    [data.jobs]
-  );
-  const functionOptions = useMemo(
-    () => [...new Set(data.jobs.map((job) => job.functionArea))],
-    [data.jobs]
-  );
-  const experienceOptions = useMemo(
-    () => [...new Set(data.jobs.map((job) => job.experienceLevel))],
-    [data.jobs]
-  );
 
   const filteredJobs = useMemo(() => {
     const normalizedSearch = searchText.trim().toLowerCase();
@@ -44,11 +32,8 @@ export default function CareerSearchPageClient({
     return data.jobs.filter((job) => {
       const searchTarget = [
         job.title,
-        job.summary,
         job.location,
-        job.department,
-        job.functionArea,
-        ...job.skills,
+        job.department
       ]
         .join(" ")
         .toLowerCase();
@@ -59,22 +44,10 @@ export default function CareerSearchPageClient({
       const matchesLocation =
         selectedLocation.length === 0 ||
         selectedLocation.includes(job.location);
-      const matchesSkill =
-        selectedSkill.length === 0 ||
-        selectedSkill.some((skill) => job.skills.includes(skill));
-      const matchesFunction =
-        selectedFunction.length === 0 ||
-        selectedFunction.includes(job.functionArea);
-      const matchesExperience =
-        selectedExperience.length === 0 ||
-        selectedExperience.includes(job.experienceLevel);
 
       return (
         matchesSearch &&
-        matchesLocation &&
-        matchesSkill &&
-        matchesFunction &&
-        matchesExperience
+        matchesLocation
       );
     });
   }, [
@@ -102,9 +75,6 @@ export default function CareerSearchPageClient({
           selectedFunction={selectedFunction}
           selectedExperience={selectedExperience}
           locationOptions={locationOptions}
-          skillOptions={skillOptions}
-          functionOptions={functionOptions}
-          experienceOptions={experienceOptions}
           onSearchTextChange={setSearchText}
           onLocationChange={setSelectedLocation}
           onSkillChange={setSelectedSkill}

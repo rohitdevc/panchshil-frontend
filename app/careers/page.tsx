@@ -207,7 +207,7 @@ export default async function CareersPage() {
           description: category.category_caption,
           imageSrc: category.category_thumbnail,
           ctaLabel: "Read More",
-          ctaHref: "/careers/search",
+          ctaHref: "/staging/careers/vacancies",
         });
       });
     }
@@ -302,7 +302,7 @@ export default async function CareersPage() {
       subHeading: life_at_panchshil_intro.intro_title,
       description: life_at_panchshil_intro.intro_description,
       ctaLabel: "EXPLORE LIFE @ PANCHSHIL",
-      ctaHref: "/careers/life-at-panchshil",
+      ctaHref: "/staging/careers/life-at-panchshil",
       slides: [],
     };
 
@@ -333,9 +333,9 @@ export default async function CareersPage() {
       imageSrc: footer_intro.intro_image,
       description: "",
       primaryCtaLabel: "Explore Career Opportunities",
-      primaryCtaHref: "/careers/search",
+      primaryCtaHref: "/staging/careers/vacancies",
       secondaryCtaLabel: "Discover Life @ Panchshil",
-      secondaryCtaHref: "/careers/life-at-panchshil",
+      secondaryCtaHref: "/staging/careers/life-at-panchshil",
     };
   }
 
